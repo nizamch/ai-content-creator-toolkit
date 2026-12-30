@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Content Creator Toolkit</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      color: #182033;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      margin-bottom: 8px;
+      color: #243b72;
+    }
+
+    header p { color: #68738a; }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 5px 24px rgba(0,0,0,.06);
+    }
+
+    label {
+      display: block;
+      margin: 17px 0 7px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd3df;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    .generate {
+      width: 100%;
+      background: #284b9b;
+      color: white;
+    }
+
+    .copy {
+      background: #16835d;
+      color: white;
+    }
+
+    .output {
+      margin-top: 25px;
+      display: none;
+    }
+
+    .output h2 { color: #243b72; }
+
+    #result {
+      min-height: 240px;
+      line-height: 1.6;
+      background: #f7f8fb;
+    }
+
+    #status {
+      color: #16835d;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: #7b8495;
+      margin-top: 25px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <h1>AI Content Creator Toolkit</h1>
+      <p>Your simple assistant for video ideas and affiliate content.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Create Your Video Prompt</h2>
+      <p>Enter your content details below.</p>
+
+      <form id="contentForm">
+        <label for="niche">Content Niche</label>
+        <input id="niche" required
+          placeholder="Example: Fitness and Sports Science">
+
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option>YouTube Shorts</option>
+          <option>TikTok</option>
+          <option>Instagram Reels</option>
+        </select>
+
+        <label for="language">Video Language</label>
+        <select id="language">
+          <option>Bahasa Melayu</option>
+          <option>English</option>
+        </select>
+
+        <label for="audience">Target Audience</label>
+        <input id="audience" required
+          placeholder="Example: Fitness beginners">
+
+        <label for="product">Product (Optional)</label>
+        <input id="product"
+          placeholder="Example: Resistance Bands">
+
+        <label for="type">Content Type</label>
+        <select id="type">
+          <option>Educational Video</option>
+          <option>Product Review</option>
+          <option>Affiliate Marketing</option>
+          <option>Tips and Tutorials</option>
+          <option>Product Comparison</option>
+        </select>
+
+        <button class="generate" type="submit">
+          Generate AI Prompt
+        </button>
+      </form>
+
+      <div class="output" id="output">
+        <h2>Your AI Prompt</h2>
+        <textarea id="result" readonly></textarea>
+        <button class="copy" id="copyButton" type="button">
+          Copy Prompt
+        </button>
+        <p id="status" role="status"></p>
+      </div>
+    </section>
+
+    <footer>
+      AI Content Creator Toolkit | Version 1.0
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("contentForm");
+    const output = document.getElementById("output");
+    const result = document.getElementById("result");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const niche = document.getElementById("niche").value.trim();
+      const platform = document.getElementById("platform").value;
+      const language = document.getElementById("language").value;
+      const audience = document.getElementById("audience").value.trim();
+      const product = document.getElementById("product").value.trim();
+      const type = document.getElementById("type").value;
+
+      const prompt = `
+Act as a professional video content strategist.
+
+Create an original short-form video script using these details:
+
+Content niche: ${niche}
+Platform: ${platform}
+Language: ${language}
+Target audience: ${audience}
+Product: ${product || "Not applicable"}
+Content type: ${type}
+
+Requirements:
+1. Create an engaging opening hook.
+2. Write a clear and interesting video script.
+3. Suggest suitable visual scenes.
+4. Include on-screen captions.
+5. Suggest a suitable video title.
+6. Include a natural call to action.
+7. Target a duration of 30-45 seconds.
+8. Use accurate information. Do not invent product reviews,
+   personal experiences, or performance claims.
+
+Format the response clearly so it can be used
+for short-form video production.
+      `.trim();
+
+      result.value = prompt;
+      output.style.display = "block";
+      status.textContent = "Your prompt is ready.";
+      output.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("copyButton")
+      .addEventListener("click", async function() {
+        try {
+          await navigator.clipboard.writeText(result.value);
+          status.textContent = "Prompt copied successfully!";
+        } catch (error) {
+          result.select();
+          status.textContent =
+            "Please copy the selected text manually.";
+        }
+      });
+  </script>
+</body>
+</html>
